@@ -3,7 +3,7 @@
   <h1 class="page-h1 stretch-cond">{{ .Title }}</h1>
   {{- with .Content }}<div class="page-lede">{{ . }}</div>{{ end }}
 </div>
-{{- $items := .Pages.ByWeight }}
+{{- $items := .Pages.ByDate.Reverse }}
 {{- $cats := slice }}
 {{- range $items }}
 {{- $c := .Params.category }}

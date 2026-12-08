@@ -2,7 +2,7 @@
 {{- $posts := where site.RegularPages "Section" "post" }}
 {{- $posts = $posts.ByDate.Reverse }}
 {{- $work := where site.RegularPages "Section" "work" }}
-{{- $work = $work.ByWeight }}
+{{- $work = $work.ByDate.Reverse }}
 {{- $comments := where site.RegularPages "Section" "comment" }}
 {{- $comments = $comments.ByDate.Reverse }}
 {{- $catsPage := site.GetPage "categories" }}

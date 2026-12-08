@@ -5,5 +5,5 @@ link: https://timesnewrecord-apps.github.io/
 category: Tools
 status: active
 image: /img/work/timesnewrecord.webp
-weight: 3
+date: 2026-07-30
 ---

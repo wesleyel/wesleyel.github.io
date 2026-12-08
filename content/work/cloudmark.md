@@ -5,5 +5,5 @@ link: https://cloudmark.site/
 category: Tools
 status: active
 image: /img/work/cloudmark.webp
-weight: 1
+date: 2025-02-24
 ---

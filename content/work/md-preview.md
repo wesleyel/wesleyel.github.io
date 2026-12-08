@@ -5,5 +5,5 @@ link: https://wesleyel.github.io/md-preview/
 category: Tools
 status: active
 image: /img/work/md-preview.webp
-weight: 4
+date: 2026-08-04
 ---
