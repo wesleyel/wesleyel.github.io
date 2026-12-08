@@ -1,20 +1,33 @@
 {{- $p := . -}}
-<article class="feature">
-  <div class="feature-text">
+<section class="showcase">
+  <div class="showcase-head">
     <p class="eyebrow">最新作品</p>
-    <h2 class="feature-title">
-      {{- with $p.Params.icon }}<img class="feature-icon" src="{{ . | relURL }}" alt="" width="40" height="40">{{ end -}}
+    <h2 class="showcase-title">
+      {{- with $p.Params.icon }}<img class="feature-icon" src="{{ . | relURL }}" alt="" width="44" height="44">{{ end -}}
       {{ $p.Title }}
     </h2>
-    <p class="feature-tagline">{{ $p.Params.tagline | default $p.Params.description }}</p>
-    <p class="feature-desc">{{ $p.Params.description }}</p>
-    {{- with $p.Params.platforms }}
-    <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-    {{- end }}
+    <p class="showcase-tagline">{{ $p.Params.tagline | default $p.Params.description }}</p>
+    {{- with $p.Params.platforms }}<ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     <div class="btn-row">
       <a class="btn btn-primary" href="{{ $p.RelPermalink }}">了解更多</a>
       {{- with $p.Params.link }}<a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">官网 ↗</a>{{ end }}
     </div>
   </div>
-  <a class="feature-visual" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "work-visual.html" $p }}</a>
-</article>
+  <a class="showcase-stage" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "work-stage.html" $p }}</a>
+  <p class="caption">用大纲记笔记：嵌套条目、双向链接、实时公式（示意图）</p>
+  {{- with $p.Params.features }}
+  <ul class="feature-grid">
+    {{- range $i, $f := . }}
+    <li><span class="feature-no">{{ printf "%02d" (add $i 1) }}</span><h3>{{ $f.title }}</h3><p>{{ $f.text }}</p></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- with $p.Params.also }}
+  <div class="also">
+    <p class="eyebrow-muted">还有</p>
+    <ul class="also-grid">
+      {{- range . }}<li><h4>{{ .title }}</h4><p>{{ .text }}</p></li>{{ end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>

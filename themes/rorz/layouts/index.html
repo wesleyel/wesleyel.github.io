@@ -23,15 +23,16 @@
 {{ partial "work-feature.html" . }}
 {{- end }}
 
-{{- with $work }}
+{{- $others := where $work "Params.featured" "ne" true }}
+{{- with $others }}
 <section class="home-block">
   <div class="section-head">
-    <a href="{{ "/work/" | relLangURL }}" class="section-title-link"><h2>作品</h2></a>
+    <a href="{{ "/work/" | relLangURL }}" class="section-title-link"><h2>其他作品</h2></a>
     <a class="view-all" href="{{ "/work/" | relLangURL }}">查看全部 ({{ len $work }})</a>
   </div>
-  <ul class="work-rows">
-    {{- range first 6 $work }}
-    {{- partial "work-row.html" . }}
+  <ul class="showrows">
+    {{- range first 4 . }}
+    {{- partial "work-showrow.html" . }}
     {{- end }}
   </ul>
 </section>

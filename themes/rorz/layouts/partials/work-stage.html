@@ -1,0 +1,8 @@
+{{- $p := . -}}
+<div class="stage stage-{{ mod (int $p.Weight) 6 }}">
+  {{- if $p.Params.image }}
+  <div class="stage-win"><img src="{{ $p.Params.image | relURL }}" alt="{{ $p.Title }}" loading="lazy"></div>
+  {{- else }}
+  <div class="stage-win">{{ partial "work-visual.html" $p }}</div>
+  {{- end }}
+</div>

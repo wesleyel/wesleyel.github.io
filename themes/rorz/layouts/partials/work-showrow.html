@@ -1,0 +1,9 @@
+{{- $p := . -}}
+<li class="showrow">
+  <a class="showrow-stage" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "work-stage.html" $p }}</a>
+  <div class="showrow-text">
+    <h3 class="showrow-title">{{ $p.Title }}</h3>
+    <p>{{ $p.Params.description }}</p>
+    <a class="showrow-more" href="{{ $p.RelPermalink }}">查看作品 →</a>
+  </div>
+</li>

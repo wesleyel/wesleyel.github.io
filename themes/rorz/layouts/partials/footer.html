@@ -1,8 +1,24 @@
 <footer class="site-footer">
-  <span>
-    {{ .Site.Params.copyright | default .Site.Title }} &copy; {{ with .Site.Params.footer.since }}{{ . }}–{{ end }}{{ now.Year }}.
-    {{- with .Site.Menus.social }}
-    {{- range . }} <a href="{{ .URL }}" target="_blank" rel="noopener noreferrer">{{ .Name }}</a>{{ end }}
-    {{- end }}
-  </span>
+  <div class="footer-edge" aria-hidden="true"></div>
+  <div class="footer-body">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="{{ "/" | relLangURL }}" class="footer-name">{{ .Site.Params.author | default .Site.Title }}</a>
+        <p>{{ .Site.Params.subtitle }}</p>
+      </div>
+      <nav class="footer-col" aria-label="站内">
+        <h4>浏览</h4>
+        <a href="{{ "/work/" | relLangURL }}">作品</a>
+        <a href="{{ "/archives/" | relLangURL }}">文章</a>
+        <a href="{{ "/comment/" | relLangURL }}">点评</a>
+        <a href="{{ "/links/" | relLangURL }}">友链</a>
+      </nav>
+      <nav class="footer-col" aria-label="其他">
+        <h4>其他</h4>
+        <a href="{{ "/index.xml" | relLangURL }}">RSS</a>
+        {{- range .Site.Menus.social }}<a href="{{ .URL }}" target="_blank" rel="noopener noreferrer">{{ .Name }}</a>{{ end }}
+      </nav>
+    </div>
+    <p class="footer-copy">© {{ with .Site.Params.footer.since }}{{ . }}–{{ end }}{{ now.Year }} {{ .Site.Params.copyright | default .Site.Title }}</p>
+  </div>
 </footer>

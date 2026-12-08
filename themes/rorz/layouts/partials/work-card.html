@@ -1,7 +1,7 @@
 {{- $p := . -}}
 <li>
   <a class="work-card" href="{{ $p.RelPermalink }}">
-    <div class="work-cover">{{ partial "work-visual.html" $p }}</div>
+    <div class="work-cover">{{ partial "work-stage.html" $p }}</div>
     <div class="work-card-body">
       <h3 class="work-title">{{ $p.Title }}</h3>
       <span class="work-byline">{{ $p.Params.description | default $p.Summary }}</span>
