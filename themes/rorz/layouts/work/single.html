@@ -1,35 +1,32 @@
 {{ define "main" }}
 <article class="work-detail">
-  <a href="{{ "/work/" | relLangURL }}" class="crumb-link">
-    <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8H59.3l58.4 58.3a8 8 0 0 1-11.4 11.4l-72-72a8 8 0 0 1 0-11.4l72-72a8 8 0 0 1 11.4 11.4L59.3 120H216a8 8 0 0 1 8 8Z"></path></svg>
-    <span>作品</span>
-  </a>
+  <a href="{{ "/work/" | relLangURL }}" class="crumb-link">← 作品</a>
 
   <header class="work-detail-head">
-    {{- if or .Params.category .Params.status }}
-    <div class="work-detail-meta">
-      {{- with .Params.category }}<span>{{ . }}</span>{{ end }}
-      {{- with .Params.status }}<span>· {{ . }}</span>{{ end }}
-    </div>
-    {{- end }}
-    <h1 class="page-h1 stretch-cond">{{ .Title }}</h1>
+    {{- with .Params.icon }}<img class="detail-icon" src="{{ . | relURL }}" alt="" width="64" height="64">{{ end }}
+    <h1 class="detail-title">{{ .Title }}</h1>
+    {{- with .Params.tagline }}<p class="detail-tagline">{{ . }}</p>{{ end }}
     {{- with .Params.description }}<p class="work-detail-description">{{ . }}</p>{{ end }}
+    <div class="btn-row">
+      {{- if .Params.links }}
+      {{- range $i, $l := .Params.links }}
+      <a class="btn{{ if eq $i 0 }} btn-primary{{ end }}" href="{{ $l.url }}" target="_blank" rel="noopener noreferrer">{{ $l.name }} ↗</a>
+      {{- end }}
+      {{- else }}
+      {{- with .Params.link }}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">访问项目 ↗</a>{{ end }}
+      {{- end }}
+    </div>
   </header>
 
-  {{- with .Params.image }}
-  <figure class="work-detail-cover">
-    <img src="{{ . | relURL }}" alt="{{ $.Title }} 项目界面" fetchpriority="high">
-  </figure>
-  {{- end }}
+  <div class="work-detail-visual">{{ partial "work-visual.html" . }}</div>
 
-  {{- with .Params.link }}
-  <div class="work-detail-actions">
-    <a class="work-detail-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
-      <span>访问项目</span>
-      <span aria-hidden="true">↗</span>
-    </a>
-  </div>
-  {{- end }}
+  <dl class="facts">
+    {{- with .Params.category }}<div><dt>类型</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- with .Params.status }}<div><dt>状态</dt><dd><span class="status-dot"></span>{{ . }}</dd></div>{{ end }}
+    {{- with .Params.platforms }}<div><dt>平台</dt><dd>{{ delimit . " · " }}</dd></div>{{ end }}
+    {{- with .Params.stack }}<div><dt>技术</dt><dd>{{ delimit . " · " }}</dd></div>{{ end }}
+    {{- with .Params.license }}<div><dt>许可</dt><dd>{{ . }}</dd></div>{{ end }}
+  </dl>
 
   {{- with .Content }}
   <div class="post-content">{{ . }}</div>

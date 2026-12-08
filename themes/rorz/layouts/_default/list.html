@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="page-header-block">
+  <h1 class="page-h1">{{ .Title }}</h1>
+  {{- with .Content }}<div class="page-lede">{{ . }}</div>{{ end }}
+</div>
+<ul class="list-plain">
+  {{- range .Pages.ByDate.Reverse }}
+  {{- partial "list-row.html" (dict "url" .RelPermalink "title" .Title "pill" (.Date.Format (site.Params.dateFormat.published | default "2006-01-02"))) }}
+  {{- end }}
+</ul>
+{{ end }}

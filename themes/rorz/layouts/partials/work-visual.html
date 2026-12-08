@@ -1,0 +1,21 @@
+{{- $p := . -}}
+{{- if $p.Params.image -}}
+<img src="{{ $p.Params.image | relURL }}" alt="{{ $p.Title }}" loading="lazy">
+{{- else if eq $p.Params.mock "flowie" -}}
+<div class="mock-outline" aria-hidden="true">
+  <div class="mock-bar"><i></i><i></i><i></i><span>Flowie</span></div>
+  <ul>
+    <li><b>Ideas</b></li>
+    <li class="l1"><b>Keyboard first</b> <em>⌘K</em></li>
+    <li class="l2">Tab 缩进，⇧Tab 提升</li>
+    <li class="l2">拖拽、折叠、镜像</li>
+    <li class="l1"><b>Linked thinking</b></li>
+    <li class="l2"><span class="lnk">[[双向链接]]</span> 与反向链接</li>
+    <li class="l2">e<sup>iπ</sup> + 1 = 0 <span class="tag">#公式</span></li>
+    <li class="l1"><b>Local first</b></li>
+    <li class="l2">SQLite · 无账号 · MCP</li>
+  </ul>
+</div>
+{{- else -}}
+<span class="work-cover-label">{{ $p.Title }}</span>
+{{- end -}}

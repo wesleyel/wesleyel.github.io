@@ -9,6 +9,34 @@
 {{- $catTerms := slice }}
 {{- with $catsPage }}{{ $catTerms = .Data.Terms.ByCount.Reverse }}{{ end }}
 
+{{- $featured := where $work "Params.featured" true }}
+<section class="hero">
+  <h1 class="hero-title">{{ site.Params.subtitle }}</h1>
+  <p class="hero-sub">写嵌入式、homelab、逆向，也做一些自己用得上的软件。</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="{{ "/work/" | relLangURL }}">看作品</a>
+    <a class="btn" href="{{ "/archives/" | relLangURL }}">读文章</a>
+  </div>
+</section>
+
+{{- with index $featured 0 }}
+{{ partial "work-feature.html" . }}
+{{- end }}
+
+{{- with $work }}
+<section class="home-block">
+  <div class="section-head">
+    <a href="{{ "/work/" | relLangURL }}" class="section-title-link"><h2>作品</h2></a>
+    <a class="view-all" href="{{ "/work/" | relLangURL }}">查看全部 ({{ len $work }})</a>
+  </div>
+  <ul class="work-rows">
+    {{- range first 6 $work }}
+    {{- partial "work-row.html" . }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
 {{- with $posts }}
 <section class="home-block">
   <div class="section-head">
@@ -18,20 +46,6 @@
   <ul class="list-plain">
     {{- range first 4 $posts }}
     {{- partial "list-row.html" (dict "url" .RelPermalink "title" .Title "pill" (.Date.Format (site.Params.dateFormat.published | default "2006-01-02"))) }}
-    {{- end }}
-  </ul>
-</section>
-{{- end }}
-
-{{- with $work }}
-<section class="home-block">
-  <div class="section-head">
-    <a href="{{ "/work/" | relLangURL }}" class="section-title-link"><h2>作品</h2></a>
-    <a class="view-all" href="{{ "/work/" | relLangURL }}">查看全部 ({{ len $work }})</a>
-  </div>
-  <ul class="work-grid">
-    {{- range first 6 $work }}
-    {{- partial "work-card.html" . }}
     {{- end }}
   </ul>
 </section>

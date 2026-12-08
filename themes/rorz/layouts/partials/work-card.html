@@ -1,16 +1,10 @@
 {{- $p := . -}}
 <li>
-  <a class="work-card-link" href="{{ $p.RelPermalink }}">
-    <article class="work-card">
-      <div class="work-cover">
-        {{- with $p.Params.image }}
-        <img src="{{ . | relURL }}" alt="{{ $p.Title }}" loading="lazy">
-        {{- else }}
-        <span class="work-cover-label">项目封面 3:2</span>
-        {{- end }}
-      </div>
-      <h3 class="work-title stretch-cond">{{ $p.Title }}</h3>
+  <a class="work-card" href="{{ $p.RelPermalink }}">
+    <div class="work-cover">{{ partial "work-visual.html" $p }}</div>
+    <div class="work-card-body">
+      <h3 class="work-title">{{ $p.Title }}</h3>
       <span class="work-byline">{{ $p.Params.description | default $p.Summary }}</span>
-    </article>
+    </div>
   </a>
 </li>

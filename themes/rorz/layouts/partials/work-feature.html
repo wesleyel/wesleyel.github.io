@@ -1,0 +1,20 @@
+{{- $p := . -}}
+<article class="feature">
+  <div class="feature-text">
+    <p class="eyebrow">最新作品</p>
+    <h2 class="feature-title">
+      {{- with $p.Params.icon }}<img class="feature-icon" src="{{ . | relURL }}" alt="" width="40" height="40">{{ end -}}
+      {{ $p.Title }}
+    </h2>
+    <p class="feature-tagline">{{ $p.Params.tagline | default $p.Params.description }}</p>
+    <p class="feature-desc">{{ $p.Params.description }}</p>
+    {{- with $p.Params.platforms }}
+    <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- end }}
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ $p.RelPermalink }}">了解更多</a>
+      {{- with $p.Params.link }}<a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">官网 ↗</a>{{ end }}
+    </div>
+  </div>
+  <a class="feature-visual" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "work-visual.html" $p }}</a>
+</article>
