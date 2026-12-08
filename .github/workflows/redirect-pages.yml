@@ -1,0 +1,23 @@
+name: redirect github.io to compile.cv
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - redirect/**
+      - .github/workflows/redirect-pages.yml
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy redirect stub
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./redirect
+          force_orphan: true
