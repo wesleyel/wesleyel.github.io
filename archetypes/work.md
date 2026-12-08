@@ -5,6 +5,6 @@ link: ""
 category: Tools
 status: active
 image: /img/work/{{ .Name }}.webp
-weight: 1
+date: {{ .Date }}
 draft: true
 ---

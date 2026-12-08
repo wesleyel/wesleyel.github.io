@@ -5,5 +5,5 @@ link: https://english.spokey.cn/
 category: Tools
 status: active
 image: /img/work/spokey-dict.webp
-weight: 2
+date: 2026-08-06
 ---

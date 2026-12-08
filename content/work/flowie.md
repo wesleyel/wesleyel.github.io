@@ -5,7 +5,7 @@ link: https://flowie.org/zh-cn/
 category: Tools
 status: active
 image: /img/work/flowie.webp
-weight: 0
+date: 2026-11-18
 ---
 
 Flowie 是我自己写的键盘优先大纲笔记，本地优先，Rust 与 GPUI 原生渲染。支持嵌套大纲、双向链接、实时 LaTeX 公式、条件搜索，内置 MCP 服务器可以连接 AI 助手。

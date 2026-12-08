@@ -5,5 +5,5 @@ link: https://war3-archive.github.io/war3-maps/
 category: Games
 status: active
 image: /img/work/war3-maps.webp
-weight: 6
+date: 2025-01-10
 ---
