@@ -1,0 +1,85 @@
+{{- $section := .Section -}}
+{{- $rel := .RelPermalink -}}
+{{- $isArchives := eq $rel ("/archives/" | relLangURL) -}}
+{{- $isLinks := eq $rel ("/links/" | relLangURL) -}}
+{{- $isAbout := eq $rel ("/about/" | relLangURL) -}}
+{{- $items := slice
+  (dict "name" "文章" "url" ("/" | relLangURL) "active" (or .IsHome (eq $section "post")))
+  (dict "name" "作品" "url" ("/work/" | relLangURL) "active" (eq $section "work"))
+  (dict "name" "点评" "url" ("/comment/" | relLangURL) "active" (eq $section "comment"))
+  (dict "name" "分类" "url" ("/categories/" | relLangURL) "active" (or (eq $section "categories") (eq $section "tags")))
+  (dict "name" "归档" "url" ("/archives/" | relLangURL) "active" $isArchives)
+  (dict "name" "链接" "url" ("/links/" | relLangURL) "active" $isLinks)
+  (dict "name" "关于" "url" ("/about/" | relLangURL) "active" $isAbout)
+-}}
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ "/" | relLangURL }}" class="brand" aria-label="{{ .Site.Title }} 首页">
+      <span class="brand-mark">
+        {{- partial "icons.html" (dict "name" "nib" "size" 17) -}}
+      </span>
+      <span class="brand-name">{{ .Site.Params.author | default .Site.Title }}</span>
+      <span class="brand-dot" aria-hidden="true">.</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="主导航">
+      {{- range $items }}
+      <a href="{{ .url }}" class="nav-link{{ if .active }} is-active{{ end }}"{{ if .active }} aria-current="page"{{ end }}>{{ .name }}</a>
+      {{- end }}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="action-pill search-trigger" data-open-search aria-label="快速检索页面与文章 (⌘K)" title="快速检索 (⌘K)">
+        {{- partial "icons.html" (dict "name" "search" "size" 14) -}}
+        <span class="search-trigger-label">检索</span>
+        <kbd class="kbd-hint">⌘K</kbd>
+      </button>
+
+      {{- if .Site.Params.colorScheme.toggle }}
+      <div class="theme-group" role="group" aria-label="配色主题">
+        <button type="button" class="theme-btn" data-theme-cycle aria-label="切换明暗主题" title="切换主题：日间 / 夜间 / 跟随系统">
+          <span class="theme-icon theme-icon-light">{{- partial "icons.html" (dict "name" "sun" "size" 15) -}}</span>
+          <span class="theme-icon theme-icon-dark">{{- partial "icons.html" (dict "name" "moon" "size" 15) -}}</span>
+          <span class="theme-icon theme-icon-auto">{{- partial "icons.html" (dict "name" "auto" "size" 15) -}}</span>
+        </button>
+      </div>
+      {{- end }}
+
+      {{- with .Site.Menus.social }}
+      {{- range first 1 . }}
+      <a href="{{ .URL }}" target="_blank" rel="noopener noreferrer" class="action-pill action-pill-solid" aria-label="{{ .Name }}">
+        {{- partial "icons.html" (dict "name" "github" "size" 14) -}}
+        <span>{{ .Name }}</span>
+      </a>
+      {{- end }}
+      {{- end }}
+
+      <button type="button" class="mobile-menu-btn" data-toggle-menu aria-expanded="false" aria-controls="mobile-drawer" aria-label="打开导航菜单">
+        <span class="menu-open-icon">{{- partial "icons.html" (dict "name" "menu" "size" 18) -}}</span>
+        <span class="menu-close-icon">{{- partial "icons.html" (dict "name" "close" "size" 18) -}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="移动端导航">
+      {{- range $items }}
+      <a href="{{ .url }}" class="mobile-nav-link{{ if .active }} is-active{{ end }}"{{ if .active }} aria-current="page"{{ end }}>{{ .name }}</a>
+      {{- end }}
+      <div class="mobile-drawer-foot">
+        <a href="{{ "/index.xml" | relLangURL }}" class="action-pill">
+          {{- partial "icons.html" (dict "name" "rss" "size" 14) -}}
+          <span>RSS 订阅</span>
+        </a>
+        {{- with .Site.Menus.social }}
+        {{- range . }}
+        <a href="{{ .URL }}" target="_blank" rel="noopener noreferrer" class="action-pill">
+          {{- partial "icons.html" (dict "name" "github" "size" 14) -}}
+          <span>{{ .Name }}</span>
+        </a>
+        {{- end }}
+        {{- end }}
+      </div>
+    </nav>
+  </div>
+</header>

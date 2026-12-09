@@ -1,0 +1,54 @@
+{{ define "main" }}
+<div class="page-article">
+  <header class="page-header">
+    <span class="eyebrow-label">TAXONOMY</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="page-lede">{{ . }}</div>{{ end }}
+  </header>
+
+  {{- if eq .Section "categories" }}
+  <div class="feature-bento">
+    {{- range .Data.Terms.ByCount }}
+    <a class="bento-tile" href="{{ .Page.RelPermalink }}">
+      <div class="bento-tile-head">
+        <span class="bento-icon">{{- partial "icons.html" (dict "name" "folder" "size" 16) -}}</span>
+        <h2>{{ .Page.Title }}</h2>
+        <span class="micro-pill">{{ .Count }} 篇</span>
+      </div>
+      <p>查看「{{ .Page.Title }}」分类下的全部文章。</p>
+    </a>
+    {{- end }}
+  </div>
+
+  {{- $tagsPage := site.GetPage "tags" }}
+  {{- with $tagsPage }}
+  <section class="content-section section-divider-top">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "tag" "size" 17) -}}</span>
+        <h2>全部标签</h2>
+      </div>
+      <span class="micro-pill">{{ len .Data.Terms }} 个</span>
+    </div>
+    <div class="tag-cloud-sheet">
+      {{- range .Data.Terms.ByCount }}
+      <a class="tag-chip tag-chip-lg" href="{{ .Page.RelPermalink }}">
+        <span>#{{ .Page.Title }}</span>
+        <span class="tag-chip-count">{{ .Count }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- else }}
+  <div class="tag-cloud-sheet">
+    {{- range .Data.Terms.ByCount }}
+    <a class="tag-chip tag-chip-lg" href="{{ .Page.RelPermalink }}">
+      <span>#{{ .Page.Title }}</span>
+      <span class="tag-chip-count">{{ .Count }}</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}

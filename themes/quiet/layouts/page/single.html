@@ -1,0 +1,93 @@
+{{ define "main" }}
+<article class="page-article">
+  <header class="page-header">
+    <span class="eyebrow-label">PAGE</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+
+  {{- with .Content }}
+  <div class="reading-sheet">
+    <div class="prose">
+      {{ . }}
+    </div>
+  </div>
+  {{- end }}
+
+  {{- with .Params.links }}
+  <section class="page-block">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "rss" "size" 17) -}}</span>
+        <h2>站点入口</h2>
+      </div>
+    </div>
+    <div class="sheet-card">
+      <ul class="sheet-list">
+        {{- range . }}
+        {{- $isExt := hasPrefix .website "http" -}}
+        {{- partial "sheet-row.html" (dict
+          "url" .website
+          "title" .title
+          "meta" .description
+          "target" (cond $isExt "_blank" "")
+        ) }}
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- if .Params.showFriends }}
+  {{- with hugo.Data.friends }}
+  <section class="page-block">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "users" "size" 18) -}}</span>
+        <h2>友情链接</h2>
+      </div>
+      <span class="micro-pill">{{ len . }} 位邻人</span>
+    </div>
+    <ul class="friend-bento">
+      {{- range . }}
+      {{- partial "friend-card.html" . }}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  {{- if .Params.showFriendExchange }}
+  <section class="page-block">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "terminal" "size" 18) -}}</span>
+        <h2>交换友链</h2>
+      </div>
+    </div>
+    <div class="exchange-sheet">
+      <p class="exchange-intro">
+        欢迎来信交换友链。可以在 <a href="https://github.com/wesleyel/wesleyel.github.io/issues/new" target="_blank" rel="noopener noreferrer">GitHub 提交一个 Issue</a>，或在下方留言，附上站点名称、链接、一句话简介与头像即可。
+      </p>
+      <div class="terminal-label">
+        {{- partial "icons.html" (dict "name" "nib" "size" 12) -}}
+        <span>本站友链信息（JSON）</span>
+      </div>
+      <div class="exchange-code-wrap">
+        <button type="button" class="copy-pill exchange-copy-btn" data-copy="#friend-link-json">
+          {{- partial "icons.html" (dict "name" "copy" "size" 13) -}}
+          <span>复制</span>
+        </button>
+        <pre id="friend-link-json"><code>{
+  "name": {{ .Site.Title | jsonify }},
+  "url": "https://compile.cv",
+  "desc": {{ .Site.Params.subtitle | jsonify }},
+  "avatar": "https://github.com/wesleyel.png"
+}</code></pre>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- partial "giscus.html" . }}
+</article>
+{{ end }}

@@ -1,0 +1,189 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "post" }}
+{{- $posts = $posts.ByDate.Reverse }}
+{{- $work := where site.RegularPages "Section" "work" }}
+{{- $work = $work.ByDate.Reverse }}
+{{- $comments := where site.RegularPages "Section" "comment" }}
+{{- $comments = $comments.ByDate.Reverse }}
+{{- $catsPage := site.GetPage "categories" }}
+{{- $catTerms := slice }}
+{{- with $catsPage }}{{ $catTerms = .Data.Terms.ByCount }}{{ end }}
+{{- $tagsPage := site.GetPage "tags" }}
+{{- $tagCount := 0 }}
+{{- with $tagsPage }}{{ $tagCount = len .Data.Terms }}{{ end }}
+
+<section class="hero-section">
+  {{- with index $posts 0 }}
+  <a class="announce-pill" href="{{ .RelPermalink }}">
+    <span class="announce-icon">{{- partial "icons.html" (dict "name" "sparkle" "size" 14) -}}</span>
+    <span class="announce-text">最新文章：{{ .Title }}</span>
+    <span class="announce-arrow" aria-hidden="true">{{- partial "icons.html" (dict "name" "arrow-right" "size" 13) -}}</span>
+  </a>
+  {{- end }}
+
+  <h1 class="hero-title">{{ .Site.Title }}</h1>
+  <p class="hero-subtitle">
+    {{- with .Site.Params.subtitle }}{{ . }}。{{ end -}}
+    我是 {{ .Site.Params.author | default "Wesley Yang" }}，这里安静记录嵌入式、Homelab、逆向工程、独立软件创作与日常随笔。
+  </p>
+
+  <div class="hero-cta-row">
+    <a class="btn btn-primary" href="{{ "/archives/" | relLangURL }}">
+      {{- partial "icons.html" (dict "name" "sheet" "size" 16) -}}
+      <span>阅读文章</span>
+    </a>
+    <a class="btn btn-secondary" href="{{ "/work/" | relLangURL }}">
+      {{- partial "icons.html" (dict "name" "grid" "size" 16) -}}
+      <span>探索作品</span>
+    </a>
+    <button type="button" class="btn btn-ghost" data-open-search>
+      {{- partial "icons.html" (dict "name" "search" "size" 15) -}}
+      <span>快速跳转</span>
+      <kbd class="kbd-hint">⌘K</kbd>
+    </button>
+  </div>
+
+  <div class="terminal-strip">
+    <div class="terminal-label">
+      {{- partial "icons.html" (dict "name" "terminal" "size" 12) -}}
+      <span>通过 RSS 或终端订阅更新</span>
+    </div>
+    <div class="terminal-box">
+      <code class="terminal-cmd" id="home-rss-cmd"><span class="cmd-prompt">$</span> curl -fsSL {{ "index.xml" | absURL }}</code>
+      <button type="button" class="copy-pill" data-copy-text="{{ "index.xml" | absURL }}" aria-label="复制 RSS 订阅地址">
+        {{- partial "icons.html" (dict "name" "copy" "size" 13) -}}
+        <span>复制 RSS</span>
+      </button>
+    </div>
+    <div class="hero-meta-line">
+      <span>{{ len $posts }} 篇文章</span>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <span>{{ len $work }} 件独立作品</span>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <span>{{ len $comments }} 篇影音随记</span>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <span>CC BY-NC-ND</span>
+    </div>
+  </div>
+</section>
+
+{{- with $posts }}
+<section class="content-section">
+  <div class="section-header">
+    <div class="section-title-group">
+      <span class="section-icon">{{- partial "icons.html" (dict "name" "pencil" "size" 18) -}}</span>
+      <h2>近期文章</h2>
+    </div>
+    <a class="section-more" href="{{ "/archives/" | relLangURL }}">
+      <span>全部 {{ len $posts }} 篇</span>
+      {{- partial "icons.html" (dict "name" "arrow-right" "size" 14) -}}
+    </a>
+  </div>
+  <p class="section-desc">折腾基础设施、系统底层细节与编程工具链的记录，偶尔写点读书与生活感想。</p>
+
+  <div class="sheet-card">
+    <ul class="sheet-list">
+      {{- range first 5 $posts }}
+      {{- $cat := "" -}}
+      {{- with index (.Params.categories | default slice) 0 }}{{ $cat = . }}{{ end -}}
+      {{- $dateStr := .Date.Format (site.Params.dateFormat.published | default "2006-01-02") -}}
+      {{- partial "sheet-row.html" (dict
+        "url" .RelPermalink
+        "title" .Title
+        "subtitle" (.Params.description | default "")
+        "badge" $cat
+        "meta" $dateStr
+      ) }}
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- with $work }}
+<section class="content-section">
+  <div class="section-header">
+    <div class="section-title-group">
+      <span class="section-icon">{{- partial "icons.html" (dict "name" "grid" "size" 18) -}}</span>
+      <h2>独立作品</h2>
+    </div>
+    <a class="section-more" href="{{ "/work/" | relLangURL }}">
+      <span>全部 {{ len $work }} 件</span>
+      {{- partial "icons.html" (dict "name" "arrow-right" "size" 14) -}}
+    </a>
+  </div>
+  <p class="section-desc">自己动手写、日常在用并持续维护的桌面软件、命令行与网页小工具。</p>
+
+  <ul class="work-bento">
+    {{- range first 6 $work }}
+    {{- partial "work-card.html" . }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- with $comments }}
+<section class="content-section">
+  <div class="section-header">
+    <div class="section-title-group">
+      <span class="section-icon">{{- partial "icons.html" (dict "name" "columns" "size" 18) -}}</span>
+      <h2>点评与随记</h2>
+    </div>
+    <a class="section-more" href="{{ "/comment/" | relLangURL }}">
+      <span>全部 {{ len $comments }} 条</span>
+      {{- partial "icons.html" (dict "name" "arrow-right" "size" 14) -}}
+    </a>
+  </div>
+  <p class="section-desc">银幕与耳机里的余音，记下看过的电影与听过的唱片。</p>
+
+  <div class="sheet-card">
+    <ul class="sheet-list">
+      {{- range first 4 $comments }}
+      {{- partial "sheet-row.html" (dict
+        "url" .RelPermalink
+        "title" .Title
+        "meta" (partial "comment-pill.html" . | strings.TrimSpace)
+      ) }}
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+<section class="content-section section-divider-top">
+  <div class="eyebrow-row">
+    <span class="eyebrow-label">AND ALSO · 索引与漫游</span>
+  </div>
+
+  <div class="feature-bento">
+    {{- range first 4 $catTerms }}
+    <a class="bento-tile" href="{{ .Page.RelPermalink }}">
+      <div class="bento-tile-head">
+        <span class="bento-icon">{{- partial "icons.html" (dict "name" "folder" "size" 16) -}}</span>
+        <h3>{{ .Page.Title }}</h3>
+        <span class="micro-pill">{{ .Count }} 篇</span>
+      </div>
+      <p>浏览「{{ .Page.Title }}」分类下的全部文章与笔记。</p>
+    </a>
+    {{- end }}
+
+    <a class="bento-tile" href="{{ "/categories/" | relLangURL }}">
+      <div class="bento-tile-head">
+        <span class="bento-icon">{{- partial "icons.html" (dict "name" "tag" "size" 16) -}}</span>
+        <h3>标签检索</h3>
+        {{- if gt $tagCount 0 }}<span class="micro-pill">{{ $tagCount }} 个</span>{{ end }}
+      </div>
+      <p>按技术栈、工具名或主题标签快速筛选相关内容。</p>
+    </a>
+
+    <a class="bento-tile" href="{{ "/links/" | relLangURL }}">
+      <div class="bento-tile-head">
+        <span class="bento-icon">{{- partial "icons.html" (dict "name" "users" "size" 16) -}}</span>
+        <h3>邻人与友链</h3>
+        {{- with hugo.Data.friends }}<span class="micro-pill">{{ len . }} 位</span>{{ end }}
+      </div>
+      <p>常去拜访的独立博客与朋友们，欢迎来信交换友链。</p>
+    </a>
+  </div>
+</section>
+{{ end }}

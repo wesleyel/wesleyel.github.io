@@ -1,0 +1,68 @@
+{{- $entries := slice -}}
+{{- range site.RegularPages -}}
+  {{- if not .Params.hidden -}}
+    {{- $secLabel := "页面" -}}
+    {{- if eq .Section "post" -}}{{ $secLabel = "文章" }}
+    {{- else if eq .Section "work" -}}{{ $secLabel = "作品" }}
+    {{- else if eq .Section "comment" -}}{{ $secLabel = "点评" }}
+    {{- end -}}
+    {{- $meta := .Date.Format "2006-01-02" -}}
+    {{- if eq .Section "work" -}}
+      {{- $meta = .Params.category | default "项目" -}}
+    {{- else if eq .Section "comment" -}}
+      {{- $meta = partial "comment-pill.html" . | strings.TrimSpace -}}
+    {{- end -}}
+    {{- $tags := .Params.tags | default slice -}}
+    {{- with .Params.categories -}}
+      {{- range . -}}{{ $tags = $tags | append . }}{{- end -}}
+    {{- end -}}
+    {{- $desc := .Params.description | default (.Plain | truncate 90) -}}
+    {{- $entries = $entries | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "section" (.Section | default "page")
+      "sectionLabel" $secLabel
+      "meta" $meta
+      "tags" $tags
+      "desc" $desc
+      "words" .FuzzyWordCount
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $json := $entries | jsonify -}}
+{{- $searchRes := $json | resources.FromString "search-index.json" | fingerprint -}}
+
+<div class="switcher-backdrop" id="sheet-switcher" data-index-url="{{ $searchRes.RelPermalink }}" hidden>
+  <div class="switcher-dialog" role="dialog" aria-modal="true" aria-labelledby="switcher-label">
+    <div class="switcher-search-row">
+      <span class="switcher-search-icon">{{- partial "icons.html" (dict "name" "search" "size" 16) -}}</span>
+      <label id="switcher-label" class="sr-only" for="switcher-input">前往任意文章、作品或页面</label>
+      <input
+        type="search"
+        id="switcher-input"
+        class="switcher-input"
+        placeholder="前往任意文章、作品或点评…"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="button" class="switcher-esc" data-close-search aria-label="关闭检索">Esc</button>
+    </div>
+
+    <div class="switcher-filters" role="tablist" aria-label="按类型筛选">
+      <button type="button" class="filter-chip is-active" data-filter="all">全部</button>
+      <button type="button" class="filter-chip" data-filter="post">文章</button>
+      <button type="button" class="filter-chip" data-filter="work">作品</button>
+      <button type="button" class="filter-chip" data-filter="comment">点评</button>
+      <button type="button" class="filter-chip" data-filter="page">页面</button>
+    </div>
+
+    <ul class="switcher-results" id="switcher-results" role="listbox" aria-label="检索结果"></ul>
+
+    <div class="switcher-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 移动</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+      <span class="switcher-count" id="switcher-count"></span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+{{- $theme := resources.Get "js/theme.js" | minify | fingerprint }}
+<script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}" defer></script>
+{{- if .Page.Store.Get "hasMermaid" }}
+{{- $mermaid := resources.Get "js/mermaid.js" | minify | fingerprint }}
+<script src="{{ $mermaid.RelPermalink }}" integrity="{{ $mermaid.Data.Integrity }}" defer></script>
+{{- end }}
+{{- if and .IsPage (or .Params.math .Site.Params.math) }}
+{{- $math := resources.Get "js/math.js" | minify | fingerprint }}
+<script src="{{ $math.RelPermalink }}" integrity="{{ $math.Data.Integrity }}" defer></script>
+{{- end }}
+{{- if and .Site.Params.comments.enabled (eq .Site.Params.comments.provider "giscus") (eq (partial "get-comments.html" . | printf "%v") "true") }}
+{{- $giscusJs := resources.Get "js/giscus.js" | minify | fingerprint }}
+<script src="{{ $giscusJs.RelPermalink }}" integrity="{{ $giscusJs.Data.Integrity }}" defer></script>
+{{- end }}
+{{- if .Site.Params.pageViews.enabled }}
+{{- $bsz := resources.Get "js/busuanzi.js" | minify | fingerprint }}
+<script src="{{ $bsz.RelPermalink }}" integrity="{{ $bsz.Data.Integrity }}" defer></script>
+{{- end }}

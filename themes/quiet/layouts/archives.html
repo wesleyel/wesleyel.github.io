@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $pages := where .Site.RegularPages "Section" "in" (.Site.Params.mainSections | default (slice "post")) }}
+{{- $pages = $pages.ByDate.Reverse }}
+
+<div class="page-article">
+  <header class="page-header">
+    <span class="eyebrow-label">ARCHIVE · {{ len $pages }} SHEETS</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-lede">按年份排列的全部文章记录。</p>
+  </header>
+
+  {{- range ($pages.GroupByDate "2006") }}
+  <section class="archive-year-section">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "archive" "size" 17) -}}</span>
+        <h2>{{ .Key }}</h2>
+      </div>
+      <span class="micro-pill">{{ len .Pages }} 篇</span>
+    </div>
+    <div class="sheet-card">
+      <ul class="sheet-list">
+        {{- range .Pages }}
+        {{- $cat := "" -}}
+        {{- with index (.Params.categories | default slice) 0 }}{{ $cat = . }}{{ end -}}
+        {{- partial "sheet-row.html" (dict
+          "url" .RelPermalink
+          "title" .Title
+          "badge" $cat
+          "meta" (.Date.Format "01-02")
+        ) }}
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

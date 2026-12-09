@@ -1,0 +1,27 @@
+{{- $url := .url -}}
+{{- $title := .title -}}
+{{- $subtitle := .subtitle -}}
+{{- $badge := .badge -}}
+{{- $meta := .meta -}}
+{{- $target := .target -}}
+<li class="sheet-row-item">
+  <a class="sheet-row" href="{{ $url }}"{{ with $target }} target="{{ . }}" rel="noopener noreferrer"{{ end }}>
+    <div class="sheet-row-main">
+      <div class="sheet-row-heading">
+        <span class="sheet-row-title">{{ $title }}</span>
+        {{- with $badge }}
+        <span class="micro-pill">{{ . }}</span>
+        {{- end }}
+        {{- if eq $target "_blank" }}
+        <span class="ext-arrow" aria-hidden="true">↗</span>
+        {{- end }}
+      </div>
+      {{- with $subtitle }}
+      <p class="sheet-row-excerpt">{{ . }}</p>
+      {{- end }}
+    </div>
+    {{- with $meta }}
+    <span class="sheet-row-meta">{{ . }}</span>
+    {{- end }}
+  </a>
+</li>

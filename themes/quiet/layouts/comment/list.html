@@ -1,0 +1,99 @@
+{{ define "main" }}
+{{- $comments := where .Site.RegularPages "Section" "comment" }}
+<div class="page-article">
+  <header class="page-header">
+    <span class="eyebrow-label">REVIEWS · {{ len $comments }} NOTES</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="page-lede">{{ . }}</div>{{ end }}
+  </header>
+
+  {{- $moviesWatched := where (where $comments "Params.commentType" "movie") "Params.status" "!=" "wishlist" }}
+  {{- $moviesWishlist := where (where $comments "Params.commentType" "movie") "Params.status" "wishlist" }}
+  {{- $musicListened := where (where $comments "Params.commentType" "music") "Params.status" "!=" "wishlist" }}
+  {{- $musicWishlist := where (where $comments "Params.commentType" "music") "Params.status" "wishlist" }}
+
+  {{- with $moviesWatched }}
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "film" "size" 17) -}}</span>
+        <h2>电影 · 看过</h2>
+      </div>
+      <span class="micro-pill">{{ len . }} 部</span>
+    </div>
+    <div class="sheet-card">
+      <ul class="sheet-list">
+        {{- range .ByDate.Reverse }}
+        {{- partial "sheet-row.html" (dict
+          "url" .RelPermalink
+          "title" .Title
+          "meta" (.Date.Format ($.Site.Params.dateFormat.published | default "2006-01-02"))
+        ) }}
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $moviesWishlist }}
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "film" "size" 17) -}}</span>
+        <h2>电影 · 想看</h2>
+      </div>
+      <span class="micro-pill">{{ len . }} 部</span>
+    </div>
+    <div class="sheet-card">
+      <ul class="sheet-list">
+        {{- range .ByTitle }}
+        {{- partial "sheet-row.html" (dict "url" .RelPermalink "title" .Title "badge" "想看") }}
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $musicListened }}
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "music" "size" 17) -}}</span>
+        <h2>音乐 · 听过</h2>
+      </div>
+      <span class="micro-pill">{{ len . }} 张</span>
+    </div>
+    <div class="sheet-card">
+      <ul class="sheet-list">
+        {{- range .ByDate.Reverse }}
+        {{- partial "sheet-row.html" (dict
+          "url" .RelPermalink
+          "title" .Title
+          "meta" (.Date.Format ($.Site.Params.dateFormat.published | default "2006-01-02"))
+        ) }}
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $musicWishlist }}
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="section-icon">{{- partial "icons.html" (dict "name" "music" "size" 17) -}}</span>
+        <h2>音乐 · 想听</h2>
+      </div>
+      <span class="micro-pill">{{ len . }} 张</span>
+    </div>
+    <div class="sheet-card">
+      <ul class="sheet-list">
+        {{- range .ByTitle }}
+        {{- partial "sheet-row.html" (dict "url" .RelPermalink "title" .Title "badge" "想听") }}
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

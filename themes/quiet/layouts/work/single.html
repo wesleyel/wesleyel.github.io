@@ -1,0 +1,48 @@
+{{ define "main" }}
+<article class="sheet-article">
+  <header class="article-header">
+    <a href="{{ "/work/" | relLangURL }}" class="crumb-pill">
+      {{- partial "icons.html" (dict "name" "arrow-left" "size" 14) -}}
+      <span>全部作品</span>
+    </a>
+
+    <div class="work-detail-pills">
+      {{- with .Params.category }}<span class="micro-pill">{{ . }}</span>{{ end }}
+      {{- with .Params.status }}<span class="micro-pill status-pill"><span class="status-dot"></span>{{ . }}</span>{{ end }}
+      {{- if not .Date.IsZero }}<span class="work-date-meta">始于 {{ .Date.Format "2006.01" }}</span>{{ end }}
+    </div>
+
+    <h1 class="article-title">{{ .Title }}</h1>
+
+    {{- with .Params.description }}
+    <p class="article-lede">{{ . }}</p>
+    {{- end }}
+
+    {{- with .Params.link }}
+    <div class="hero-cta-row work-cta-row">
+      <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+        <span>访问项目主页</span>
+        {{- partial "icons.html" (dict "name" "arrow-up-right" "size" 15) -}}
+      </a>
+    </div>
+    {{- end }}
+  </header>
+
+  {{- with .Params.image }}
+  <figure class="showcase-window">
+    <div class="showcase-window-inner">
+      <img src="{{ . | relURL }}" alt="{{ $.Title }} 界面预览" fetchpriority="high">
+    </div>
+    <figcaption class="showcase-caption">{{ $.Title }} 界面预览</figcaption>
+  </figure>
+  {{- end }}
+
+  {{- with .Content }}
+  <div class="reading-sheet">
+    <div class="prose">
+      {{ . }}
+    </div>
+  </div>
+  {{- end }}
+</article>
+{{ end }}

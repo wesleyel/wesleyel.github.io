@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- $items := .Pages.ByDate.Reverse }}
+<div class="page-article">
+  <header class="page-header">
+    <span class="eyebrow-label">PROJECTS · {{ len $items }} WORKS</span>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="page-lede">{{ . }}</div>{{ end }}
+  </header>
+
+  {{- $cats := slice }}
+  {{- range $items }}
+    {{- $c := .Params.category }}
+    {{- if and $c (not (in $cats $c)) }}{{ $cats = $cats | append $c }}{{ end }}
+  {{- end }}
+
+  {{- if gt (len $cats) 1 }}
+    {{- range $cats }}
+    {{- $cat := . }}
+    {{- $catItems := where $items "Params.category" $cat }}
+    <section class="content-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-icon">{{- partial "icons.html" (dict "name" "grid" "size" 17) -}}</span>
+          <h2>{{ $cat }}</h2>
+        </div>
+        <span class="micro-pill">{{ len $catItems }} 件</span>
+      </div>
+      <ul class="work-bento">
+        {{- range $catItems }}
+        {{- partial "work-card.html" . }}
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  {{- else }}
+    <ul class="work-bento">
+      {{- range $items }}
+      {{- partial "work-card.html" . }}
+      {{- end }}
+    </ul>
+  {{- end }}
+</div>
+{{ end }}

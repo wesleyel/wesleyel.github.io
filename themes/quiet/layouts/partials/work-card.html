@@ -1,0 +1,26 @@
+{{- $p := . -}}
+<li class="work-item">
+  <a class="work-card" href="{{ $p.RelPermalink }}">
+    <div class="work-frame">
+      <div class="work-screen">
+        {{- with $p.Params.image }}
+        <img src="{{ . | relURL }}" alt="{{ $p.Title }}" loading="lazy" decoding="async">
+        {{- else }}
+        <span class="work-placeholder">{{ $p.Title }}</span>
+        {{- end }}
+      </div>
+    </div>
+    <div class="work-body">
+      <div class="work-head">
+        <h3 class="work-title">{{ $p.Title }}</h3>
+        <div class="work-badges">
+          {{- with $p.Params.category }}
+          <span class="micro-pill">{{ . }}</span>
+          {{- end }}
+          <span class="work-arrow" aria-hidden="true">{{- partial "icons.html" (dict "name" "arrow-right" "size" 14) -}}</span>
+        </div>
+      </div>
+      <p class="work-desc">{{ $p.Params.description | default ($p.Summary | plainify) }}</p>
+    </div>
+  </a>
+</li>

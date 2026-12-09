@@ -1,7 +1,7 @@
 baseurl: https://compile.cv/
 title: Country Road
 copyright: Wesley Yang
-theme: rorz
+theme: quiet
 
 defaultContentLanguage: zh-cn
 hasCJKLanguage: true

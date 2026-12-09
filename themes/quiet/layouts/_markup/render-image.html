@@ -1,0 +1,10 @@
+{{- $alt := .Text -}}
+{{- $caption := .Title | default .Text -}}
+<span class="prose-figure">
+  <span class="prose-figure-frame">
+    <img src="{{ .Destination | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+  </span>
+  {{- if and $caption (not (strings.HasSuffix (lower $caption) ".png")) (not (strings.HasSuffix (lower $caption) ".jpg")) (not (strings.HasSuffix (lower $caption) ".webp")) (not (strings.HasSuffix (lower $caption) ".svg")) }}
+  <span class="prose-figcaption">{{ $caption }}</span>
+  {{- end }}
+</span>

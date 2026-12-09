@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- $paginator := .Paginate (.Pages.ByDate.Reverse) }}
+<div class="page-article">
+  <header class="page-header">
+    <span class="eyebrow-label">SECTION · {{ len .Pages }} SHEETS</span>
+    <h1 class="page-title">{{ .Title | default (.Section | humanize) }}</h1>
+    {{- with .Content }}<div class="page-lede">{{ . }}</div>{{ end }}
+  </header>
+
+  <div class="sheet-card">
+    <ul class="sheet-list">
+      {{- range $paginator.Pages }}
+      {{- $cat := "" -}}
+      {{- with index (.Params.categories | default slice) 0 }}{{ $cat = . }}{{ end -}}
+      {{- partial "sheet-row.html" (dict
+        "url" .RelPermalink
+        "title" .Title
+        "subtitle" (.Params.description | default "")
+        "badge" $cat
+        "meta" (.Date.Format (site.Params.dateFormat.published | default "2006-01-02"))
+      ) }}
+      {{- end }}
+    </ul>
+  </div>
+
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="adjacent-nav" aria-label="分页导航">
+    {{- if $paginator.HasPrev }}
+    <a class="adjacent-card" href="{{ $paginator.Prev.URL }}">
+      <span class="adjacent-label">{{- partial "icons.html" (dict "name" "arrow-left" "size" 13) -}} 上一页</span>
+      <span class="adjacent-title">较新内容</span>
+    </a>
+    {{- else }}<div></div>{{- end }}
+    {{- if $paginator.HasNext }}
+    <a class="adjacent-card is-next" href="{{ $paginator.Next.URL }}">
+      <span class="adjacent-label">下一页 {{- partial "icons.html" (dict "name" "arrow-right" "size" 13) -}}</span>
+      <span class="adjacent-title">较早内容</span>
+    </a>
+    {{- end }}
+  </nav>
+  {{- end }}
+</div>
+{{ end }}

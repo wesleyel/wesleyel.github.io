@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{- $isTag := eq .Data.Plural "tags" -}}
+<div class="page-article">
+  <header class="page-header">
+    <a href="{{ "/categories/" | relLangURL }}" class="crumb-pill">
+      {{- partial "icons.html" (dict "name" "arrow-left" "size" 14) -}}
+      <span>分类与标签</span>
+    </a>
+    <h1 class="page-title">{{ if $isTag }}#{{ end }}{{ .Title }}</h1>
+    <p class="page-lede">共收录 {{ len .Pages }} 篇相关内容。</p>
+  </header>
+
+  {{- $paginator := .Paginate (.Pages.ByDate.Reverse) }}
+  <div class="sheet-card">
+    <ul class="sheet-list">
+      {{- range $paginator.Pages }}
+      {{- if eq .Section "comment" }}
+      {{- partial "sheet-row.html" (dict
+        "url" .RelPermalink
+        "title" .Title
+        "meta" (partial "comment-pill.html" . | strings.TrimSpace)
+      ) }}
+      {{- else }}
+      {{- partial "sheet-row.html" (dict
+        "url" .RelPermalink
+        "title" .Title
+        "subtitle" (.Params.description | default "")
+        "meta" (.Date.Format (site.Params.dateFormat.published | default "2006-01-02"))
+      ) }}
+      {{- end }}
+      {{- end }}
+    </ul>
+  </div>
+
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="adjacent-nav" aria-label="分页导航">
+    {{- if $paginator.HasPrev }}
+    <a class="adjacent-card" href="{{ $paginator.Prev.URL }}">
+      <span class="adjacent-label">{{- partial "icons.html" (dict "name" "arrow-left" "size" 13) -}} 上一页</span>
+      <span class="adjacent-title">较新内容</span>
+    </a>
+    {{- else }}<div></div>{{- end }}
+    {{- if $paginator.HasNext }}
+    <a class="adjacent-card is-next" href="{{ $paginator.Next.URL }}">
+      <span class="adjacent-label">下一页 {{- partial "icons.html" (dict "name" "arrow-right" "size" 13) -}}</span>
+      <span class="adjacent-title">较早内容</span>
+    </a>
+    {{- end }}
+  </nav>
+  {{- end }}
+</div>
+{{ end }}

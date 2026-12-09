@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="footer-edge" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <a href="{{ "/" | relLangURL }}" class="footer-brand">
+        <span class="footer-brand-mark">{{- partial "icons.html" (dict "name" "nib" "size" 16) -}}</span>
+        <span>{{ .Site.Title }}</span>
+        <span class="brand-dot">.</span>
+      </a>
+      {{- with .Site.Params.subtitle }}
+      <p class="footer-tagline">{{ . }}</p>
+      {{- end }}
+      <p class="footer-copy">
+        {{ .Site.Copyright | default .Site.Params.author | default .Site.Title }} &copy; {{ with .Site.Params.footer.since }}{{ . }}–{{ end }}{{ now.Year }}
+        {{- if and .Site.Params.pageViews.enabled .Site.Params.pageViews.site }}
+        <span class="footer-stats" id="busuanzi_container_site_uv" style="display:none">
+          · <span id="busuanzi_value_site_uv"></span> 访客 / <span id="busuanzi_value_site_pv"></span> 访问
+        </span>
+        {{- end }}
+      </p>
+    </div>
+
+    <div class="footer-links-wrap">
+      <div class="footer-col">
+        <h3 class="footer-heading">栏目</h3>
+        <ul class="footer-list">
+          <li><a href="{{ "/archives/" | relLangURL }}">{{- partial "icons.html" (dict "name" "sheet" "size" 14) -}}<span>文章归档</span></a></li>
+          <li><a href="{{ "/work/" | relLangURL }}">{{- partial "icons.html" (dict "name" "grid" "size" 14) -}}<span>独立作品</span></a></li>
+          <li><a href="{{ "/comment/" | relLangURL }}">{{- partial "icons.html" (dict "name" "film" "size" 14) -}}<span>影音点评</span></a></li>
+          <li><a href="{{ "/categories/" | relLangURL }}">{{- partial "icons.html" (dict "name" "tag" "size" 14) -}}<span>分类标签</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">连接与订阅</h3>
+        <ul class="footer-list">
+          <li><a href="{{ "/about/" | relLangURL }}">{{- partial "icons.html" (dict "name" "book" "size" 14) -}}<span>关于本站</span></a></li>
+          <li><a href="{{ "/links/" | relLangURL }}">{{- partial "icons.html" (dict "name" "users" "size" 14) -}}<span>友情链接</span></a></li>
+          <li><a href="{{ "/index.xml" | relLangURL }}">{{- partial "icons.html" (dict "name" "rss" "size" 14) -}}<span>RSS 订阅</span></a></li>
+          {{- with .Site.Menus.social }}
+          {{- range . }}
+          <li><a href="{{ .URL }}" target="_blank" rel="noopener noreferrer">{{- partial "icons.html" (dict "name" "github" "size" 14) -}}<span>{{ .Name }}</span></a></li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="not-found-sheet">
+  <span class="eyebrow-label">ERROR 404</span>
+  <h1 class="page-title">这一页不在书桌上</h1>
+  <p class="page-lede">链接可能已经移动或拼写有误。你可以返回首页，或按 <kbd class="kbd-hint">⌘K</kbd> 检索全站内容。</p>
+  <div class="hero-cta-row">
+    <a class="btn btn-primary" href="{{ "/" | relLangURL }}">
+      {{- partial "icons.html" (dict "name" "arrow-left" "size" 15) -}}
+      <span>返回首页</span>
+    </a>
+    <button type="button" class="btn btn-secondary" data-open-search>
+      {{- partial "icons.html" (dict "name" "search" "size" 15) -}}
+      <span>检索文章</span>
+    </button>
+  </div>
+</div>
+{{ end }}

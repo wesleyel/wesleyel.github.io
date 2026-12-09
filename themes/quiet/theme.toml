@@ -1,0 +1,9 @@
+name = "Quiet"
+license = "MIT"
+description = "Warm paper-and-ink editorial theme inspired by quiet desktop writing tools (Daybreak & Starfield)."
+homepage = "https://compile.cv/"
+min_version = "0.120.0"
+
+[author]
+  name = "Wesley Yang"
+  homepage = "https://compile.cv/"

@@ -1,0 +1,113 @@
+{{ define "main" }}
+{{- $showToc := .Params.toc | default (.Site.Params.post.toc | default true) -}}
+{{- $tocHTML := .TableOfContents -}}
+{{- $hasToc := and $showToc (in $tocHTML "<li>") -}}
+
+<div class="article-layout{{ if $hasToc }} has-toc{{ end }}">
+  <article class="sheet-article">
+    <header class="article-header">
+      <a href="{{ "/archives/" | relLangURL }}" class="crumb-pill">
+        {{- partial "icons.html" (dict "name" "arrow-left" "size" 14) -}}
+        <span>文章归档</span>
+      </a>
+
+      <h1 class="article-title">{{ .Title }}</h1>
+
+      {{- with .Params.description }}
+      <p class="article-lede">{{ . }}</p>
+      {{- end }}
+
+      <div class="article-meta-bar">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">
+          {{ .Date.Format (.Site.Params.dateFormat.published | default "2006-01-02") }}
+        </time>
+        {{- with index (.Params.categories | default slice) 0 }}
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <a class="meta-cat-link" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>
+        {{- end }}
+        {{- if .Site.Params.readingTime }}
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span>{{ .FuzzyWordCount }} 字</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span>约 {{ .ReadingTime }} 分钟</span>
+        {{- end }}
+        {{- if and .Site.Params.pageViews.enabled .Site.Params.pageViews.page }}
+        <span class="page-views-inline" id="busuanzi_container_page_pv" style="display:none">
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span><span id="busuanzi_value_page_pv"></span> 次阅读</span>
+        </span>
+        {{- end }}
+      </div>
+
+      {{- with .Params.tags }}
+      <div class="article-tags">
+        {{- range . }}
+        <a class="tag-chip" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+
+    {{- if $hasToc }}
+    <details class="toc-inline">
+      <summary class="toc-summary">
+        {{- partial "icons.html" (dict "name" "list" "size" 15) -}}
+        <span>本文目录</span>
+      </summary>
+      <div class="toc-body">
+        {{ $tocHTML }}
+      </div>
+    </details>
+    {{- end }}
+
+    <div class="reading-sheet">
+      {{- with .Params.image }}
+      <figure class="article-cover">
+        <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy">
+      </figure>
+      {{- end }}
+
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+
+    {{- $prev := .PrevInSection }}
+    {{- $next := .NextInSection }}
+    {{- if or $prev $next }}
+    <nav class="adjacent-nav" aria-label="上下篇文章">
+      {{- with $prev }}
+      <a class="adjacent-card" href="{{ .RelPermalink }}">
+        <span class="adjacent-label">{{- partial "icons.html" (dict "name" "arrow-left" "size" 13) -}} 较早一篇</span>
+        <span class="adjacent-title">{{ .Title }}</span>
+      </a>
+      {{- else }}
+      <div></div>
+      {{- end }}
+      {{- with $next }}
+      <a class="adjacent-card is-next" href="{{ .RelPermalink }}">
+        <span class="adjacent-label">较新一篇 {{- partial "icons.html" (dict "name" "arrow-right" "size" 13) -}}</span>
+        <span class="adjacent-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    {{- end }}
+
+    {{- partial "giscus.html" . }}
+  </article>
+
+  {{- if $hasToc }}
+  <aside class="toc-rail" aria-label="文章目录">
+    <div class="toc-sticky">
+      <div class="toc-rail-title">
+        {{- partial "icons.html" (dict "name" "list" "size" 14) -}}
+        <span>目录</span>
+      </div>
+      <div class="toc-rail-nav">
+        {{ $tocHTML }}
+      </div>
+    </div>
+  </aside>
+  {{- end }}
+</div>
+{{ end }}

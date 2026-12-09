@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="sheet-article">
+  <header class="article-header">
+    <a href="{{ "/comment/" | relLangURL }}" class="crumb-pill">
+      {{- partial "icons.html" (dict "name" "arrow-left" "size" 14) -}}
+      <span>全部点评</span>
+    </a>
+
+    <h1 class="article-title">{{ .Title }}</h1>
+
+    <div class="article-meta-bar">
+      <span>{{ partial "comment-pill.html" . | strings.TrimSpace }}</span>
+      {{- if and .Content .Site.Params.readingTime }}
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <span>{{ .FuzzyWordCount }} 字</span>
+      {{- end }}
+    </div>
+  </header>
+
+  {{- with .Params.douban }}
+  <div class="db-card-wrap">
+    {{ partial "douban-card.html" . }}
+  </div>
+  {{- end }}
+
+  {{- with .Content }}
+  <div class="reading-sheet">
+    <div class="prose">
+      {{ . }}
+    </div>
+  </div>
+  {{- end }}
+
+  {{- partial "giscus.html" . }}
+</article>
+{{ end }}
